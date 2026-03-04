@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjar Kerimbay | Digital Visionary & FLEX Candidate</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --accent-blue: #3b82f6;
+            --accent-teal: #2dd4bf;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-blue);
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Background Animation */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1e3a8a 0%, #000 80%);
+            opacity: 0.3;
+            z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.2; }
+            100% { transform: scale(1.2); opacity: 0.4; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 80px);
+            max-width: 1120px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero-content .gradient-text {
+            background: linear-gradient(90deg, #60a5fa, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--accent-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            letter-spacing: 0.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h2.main-heading {
+            font-size: 3rem;
+            margin-bottom: 60px;
+        }
+
+        /* Grid System */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 50px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-blue);
+            transform: scale(1.02);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .skill-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* FLEX Mission Section */
+        .mission-box {
+            background: white;
+            color: black;
+            padding: 80px;
+            border-radius: 50px;
+            margin-top: 50px;
+        }
+
+        .mission-box h2 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .mission-content p {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .mission-list {
+            list-style: none;
+        }
+
+        .mission-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 150px 0;
+        }
+
+        .contact-section h2 {
+            font-size: 5vw;
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .contact-section h2:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-note {
+            margin-top: 100px;
+            color: #333;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mission-content {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                width: calc(100% - 40px);
+                padding: 10px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mission-box {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="logo">S.KERIMBAY</div>
+        <ul class="nav-links">
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#mission">FLEX Mission</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="container hero-content">
+            <span class="section-title">Established 2012 | Aktau</span>
+            <h1>BUILDING <br> <span class="gradient-text">EMPIRES.</span></h1>
+            <p>
+                8th-grade student, professional videographer, and certified web developer. 
+                Focusing on the intersection of American business ethics and Central Asian potential.
+            </p>
+            <a href="#mission" class="cta-btn">View My Path</a>
+        </div>
+    </header>
+
+    <section id="expertise">
+        <div class="container">
+            <span class="section-title">Capabilities</span>
+            <h2 class="main-heading">Digital Ecosystems <br> and Media Production.</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Web Engineering</h3>
+                    <p>Certified developer specialized in Tilda and UI/UX design. I build digital architectures that don't just look good—they convert high-ticket leads for real estate and medical sectors.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Media Production</h3>
+                    <p>Expert in mobile cinematography. From high-end interior shoots for BI Group to dynamic promotional content that captures the core essence of a brand.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Targeted Ads</h3>
+                    <p>Certified growth hacker. Mastering Meta and Google advertising algorithms to drive revenue and scale local businesses to a national level.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>SMM Growth</h3>
+                    <p>Developing strategic social presence. I don't follow trends; I create content frameworks that build long-term brand equity and community trust.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission">
+        <div class="container">
+            <div class="mission-box">
+                <span class="section-title" style="color: #666;">Road to FLEX 2027</span>
+                <h2>The Global <br> Strategy.</h2>
+                <div class="mission-content">
+                    <p>
+                        I am dedicated to bringing the American entrepreneurial niche and high-level educational standards back to Kazakhstan and Moscow. I view FLEX as a bridge for cultural and professional exchange.
+                    </p>
+                    <ul class="mission-list">
+                        <li>Mastering US Business Ethics</li>
+                        <li>Exporting Innovative Study Models</li>
+                        <li>Strategic Networking in North America</li>
+                        <li>Digital Implementation in CIS Region</li>
+                        <li>Advancing National Tech Potential</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <span class="section-title">Get in touch</span>
+            <h2>S_KERIMBAY.DEV</h2>
+            <p style="color: var(--text-dim);">Ready for global projects and strategic partnerships.</p>
+            
+            <div class="footer-note">
+                © 2026 Sanjar Kerimbay. All Rights Reserved. <br>
+                From Aktau, Kazakhstan to the Global Stage.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth reveal animation on scroll
+        const cards = document.querySelectorAll('.skill-card');
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.8s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
